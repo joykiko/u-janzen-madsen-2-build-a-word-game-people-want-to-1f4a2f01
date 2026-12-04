@@ -1,0 +1,144 @@
+/* Warm Words — a warm-paper look: cream background, ink text, and five
+   temperature bands that run indigo (freezing) through sky, orange and red
+   to green (exact). System fonts only: the game must work fully offline. */
+
+:root {
+  --paper: #faf3e0;
+  --paper-2: #f3e7c8;
+  --ink: #2b2118;
+  --ink-soft: #6b5d4f;
+  --line: #d9c9a3;
+  --exact: #2e9e5b;
+  --hot: #e2483d;
+  --warm: #f08c1e;
+  --cool: #3fa7d6;
+  --freezing: #44549e;
+  --tile-empty: #fffdf6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 700px at 50% -10%, #fff8e6, var(--paper));
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 560px; margin: 0 auto; padding: 18px 14px 30px; }
+
+/* ---------- how-to / cover ---------- */
+.masthead { text-align: center; margin: 10px 0 14px; }
+.masthead h1 {
+  font-size: 52px; margin: 0; letter-spacing: 1px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.w-warm { color: var(--hot); }
+.w-words { color: var(--freezing); }
+.tagline { color: var(--ink-soft); font-size: 18px; margin: 4px 0 0; }
+
+.card {
+  background: var(--tile-empty);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 22px 22px;
+  box-shadow: 0 6px 24px rgba(90, 70, 30, 0.10);
+}
+.card h2 { margin: 0 0 8px; font-size: 22px; }
+.card p { line-height: 1.5; margin: 8px 0; }
+.example-note { font-size: 14px; color: var(--ink-soft); }
+.twist { font-weight: 600; }
+
+.legend { list-style: none; padding: 0; margin: 12px 0; }
+.legend li { display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: 15px; }
+.chip {
+  width: 18px; height: 18px; border-radius: 5px; display: inline-block; flex: none;
+}
+
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border-radius: 999px; border: 2px solid var(--ink);
+  padding: 10px 26px; font-size: 17px;
+}
+.btn.primary { background: var(--hot); border-color: var(--hot); color: #fff; width: 100%; margin-top: 10px; }
+.btn.primary:hover { background: #c93a31; }
+.foot { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 14px; }
+
+/* ---------- board ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 4px 2px 12px;
+}
+.logo { font-family: Georgia, serif; font-size: 26px; font-weight: 700; }
+.hud { display: flex; gap: 8px; align-items: center; }
+.hud-chip {
+  background: var(--paper-2); border: 1px solid var(--line);
+  padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700;
+}
+.icon-btn {
+  font: inherit; width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--tile-empty); cursor: pointer;
+  font-weight: 700;
+}
+
+.board { display: grid; gap: 6px; justify-content: center; margin-top: 4px; }
+.row { display: grid; grid-template-columns: repeat(5, 58px); gap: 6px; }
+.row.example { justify-content: center; margin: 10px 0 4px; }
+.tile {
+  width: 58px; height: 58px; border-radius: 10px;
+  border: 2px solid var(--line); background: var(--tile-empty);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; position: relative; text-transform: uppercase;
+}
+.tile.filled.current { border-color: var(--ink-soft); }
+.tile .arrow { position: absolute; right: 4px; bottom: 2px; font-size: 12px; opacity: 0.9; }
+.row.revealed .tile { animation: flip 0.45s ease both; }
+@keyframes flip {
+  0% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.band-exact { background: var(--exact) !important; border-color: var(--exact) !important; color: #fff; }
+.band-hot { background: var(--hot) !important; border-color: var(--hot) !important; color: #fff; }
+.band-warm { background: var(--warm) !important; border-color: var(--warm) !important; color: #fff; }
+.band-cool { background: var(--cool) !important; border-color: var(--cool) !important; color: #fff; }
+.band-freezing { background: var(--freezing) !important; border-color: var(--freezing) !important; color: #fff; }
+
+.message { text-align: center; min-height: 24px; font-weight: 600; margin: 10px 0 4px; }
+
+.banner {
+  text-align: center; border-radius: 14px; padding: 14px;
+  margin: 8px auto 4px; max-width: 440px;
+  border: 2px solid var(--line); background: var(--tile-empty);
+}
+.banner.won { border-color: var(--exact); }
+.banner-title { font-size: 22px; font-weight: 800; }
+.banner-sub { margin: 6px 0 4px; color: var(--ink-soft); }
+.banner .btn.primary { width: auto; }
+
+/* ---------- keyboard ---------- */
+.keyboard { margin-top: 10px; display: grid; gap: 6px; }
+.krow { display: flex; gap: 5px; justify-content: center; }
+.key {
+  font: inherit; font-weight: 700; font-size: 15px;
+  min-width: 40px; height: 50px; padding: 0 6px;
+  border-radius: 8px; border: 1px solid var(--line);
+  background: var(--paper-2); color: var(--ink); cursor: pointer;
+}
+.key.wide { min-width: 62px; font-size: 13px; }
+.key:active { transform: translateY(1px); }
+
+.mini-legend {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  margin-top: 14px; font-size: 12px; color: var(--ink-soft); text-transform: capitalize;
+}
+.mini { display: inline-flex; align-items: center; gap: 5px; }
+.mini .chip { width: 12px; height: 12px; border-radius: 3px; }
+
+@media (max-width: 420px) {
+  .row { grid-template-columns: repeat(5, 52px); }
+  .tile { width: 52px; height: 52px; font-size: 26px; }
+  .key { min-width: 31px; height: 46px; font-size: 13px; }
+  .masthead h1 { font-size: 40px; }
+}
